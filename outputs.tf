@@ -27,3 +27,8 @@ output "cloudtrail_events_topic" {
   description = "ARN of the SNS topic CloudTrail publishes log delivery notifications to"
   value       = aws_sns_topic.trail.arn
 }
+
+output "guardduty_detector_id" {
+  description = "ID of the GuardDuty detector, when enable_guardduty is true"
+  value       = one(module.guardduty[*].detector_id)
+}
